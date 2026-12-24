@@ -1,3 +1,4 @@
+
 import sys, os
 import django
 from django.conf import settings
@@ -35,6 +36,16 @@ columns = [c[1] for c in run_sql("PRAGMA table_info(tickets)")]
 if "status" not in columns:
     run_sql("ALTER TABLE tickets ADD COLUMN status TEXT DEFAULT 'Open'")
 
+CSS = """<style>
+body{font-family:sans-serif;margin:16px;background:#f4f6f8}
+input,button{padding:10px;border-radius:6px;border:1px solid #ccc}
+button{background:#1a73e8;color:white;border:none}
+ul{padding:0}
+li{background:white;padding:12px;margin:8px 0;
+   list-style:none;border-radius:8px}
+li form{margin:8px 0 0}
+</style>"""
+
 def home(request):
     if request.method == "POST":
         title = request.POST.get("title", "").strip()
@@ -60,6 +71,7 @@ def home(request):
 
     return HttpResponse(f"""
     <meta name="viewport" content="width=device-width">
+    {CSS}
     <h2>Helpdesk</h2>
     <form method="post">{token}
       <input name="title" placeholder="Problem">
